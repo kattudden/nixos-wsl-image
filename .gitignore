@@ -7,3 +7,7 @@ result-*
 
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
+
+# Ignore generated WSL images
+/nixos.wsl
+/nixos-wsl.tar.gz

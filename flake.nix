@@ -24,9 +24,36 @@
   } @ inputs: let
     settings = import ./config/settings.nix;
     hosts = import ./lib {inherit inputs settings;};
+
+    pkgs = import nixpkgs {
+      system = settings.system;
+    };
+
+    wslConfiguration = hosts.mkWsl {name = "wsl";};
+
+    buildWslImage = pkgs.writeShellApplication {
+      name = "build-nixos-wsl-image";
+      text = ''
+        exec ${wslConfiguration.config.system.build.tarballBuilder}/bin/nixos-wsl-tarball-builder "$@" nixos-wsl.tar.gz
+      '';
+    };
   in {
     nixosConfigurations = {
-      wsl = hosts.mkWsl {name = "wsl";};
+      wsl = wslConfiguration;
+    };
+
+    packages.${settings.system}.buildImage = buildWslImage;
+
+    apps.${settings.system} = {
+      default = {
+        type = "app";
+        program = "${buildWslImage}/bin/build-nixos-wsl-image";
+      };
+
+      buildImage = {
+        type = "app";
+        program = "${buildWslImage}/bin/build-nixos-wsl-image";
+      };
     };
   };
 }

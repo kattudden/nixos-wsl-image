@@ -29,13 +29,19 @@ home-manager/users/              # prepared Home-Manager module tree
 
 ## Build
 
-NixOS-WSL provides the tarball through `system.build.tarballBuilder`:
+This flake exposes a small wrapper around the NixOS-WSL tarball builder:
 
 ```sh
-sudo nix run .#nixosConfigurations.wsl.config.system.build.tarballBuilder
+sudo nix run .#buildImage
 ```
 
-The resulting tarball is written to `nixos.wsl` and can be imported into WSL with `wsl --import`.
+The resulting tarball is written to `nixos-wsl.tar.gz` and can be imported into WSL with `wsl --import`.
+
+If you call the raw NixOS-WSL builder directly, pass the desired output name explicitly:
+
+```sh
+sudo nix run .#nixosConfigurations.wsl.config.system.build.tarballBuilder -- nixos-wsl.tar.gz
+```
 
 ## Home Manager
 
