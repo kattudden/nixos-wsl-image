@@ -1,7 +1,17 @@
 {...}: {
   imports = [
-    # Add Home-Manager program modules here, for example:
-    # ./git
-    # ./zsh
+    ./bat
+    ./broot
+    ./btop
+    ./direnv
+    ./eza
+    ./fzf
+    ./git
+    ./neovim
+    ./ranger
+    ./ssh
+    ./tmux
+    ./zathura
+    ./zoxide
   ];
 }

@@ -4,6 +4,7 @@
     ./nix
     ./programs
     ./users
+    ./virtualisation
     ./wsl
   ];
 }

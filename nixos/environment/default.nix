@@ -1,14 +1,75 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
+    (azure-cli.withExtensions [
+      azure-cli-extensions.azure-devops
+      azure-cli-extensions.desktopvirtualization
+    ])
+    android-tools
+    atac
+    awscli2
+    bc
+    bind
+    bzip2
+    cifs-utils
+    cosign
     curl
+    devenv
+    dhcping
+    dive
+    duf
+    dust
+    elinks
     fd
+    ffmpeg
+    file
+    fluxcd
+    fx
     git
     htop
+    imagemagick
+    imv
+    inetutils
     jq
+    kubectl
+    kubectx
+    kubent
+    kubepug
+    kubernetes-helm
+    kubesec
+    kubespy
+    kubetui
+    kustomize
+    libfido2
+    libnotify
+    libsecret
+    mpv
+    ncdu
     neovim
+    nmap
+    openssl
+    p7zip
+    podman-compose
+    pulsemixer
     ripgrep
+    rsync
+    samba
+    skopeo
+    sops
+    stern
+    subnetcalc
+    tcpdump
+    termshark
+    tldr
+    tree
     unzip
+    urlscan
+    velero
     vim
+    vlc
     wget
+    wl-clipboard
+    yamlfmt
+    zathura
+    zip
   ];
 }

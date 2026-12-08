@@ -31,4 +31,11 @@ in {
   nix = {
     allowUnfree = true;
   };
+
+  git = {
+    signing = {
+      enable = true;
+      key = "";
+    };
+  };
 }
