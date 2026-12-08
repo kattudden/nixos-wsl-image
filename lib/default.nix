@@ -2,13 +2,16 @@
   inputs,
   settings,
 }: let
-  inherit (inputs) home-manager nixos-wsl nixpkgs;
+  inherit (inputs) home-manager nixos-wsl nixpkgs nvf;
 
   homeManagerModule = {
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
       extraSpecialArgs = {inherit inputs settings;};
+      sharedModules = [
+        nvf.homeModules.default
+      ];
       users.${settings.user.name} = import ../home-manager/users;
     };
   };

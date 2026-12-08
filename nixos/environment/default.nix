@@ -25,6 +25,8 @@
     fluxcd
     fx
     git
+    google-cloud-sdk
+    google-cloud-sdk-gce
     htop
     imagemagick
     imv
