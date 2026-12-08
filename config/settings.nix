@@ -38,4 +38,10 @@ in {
       key = "";
     };
   };
+
+  flakeRepository = {
+    enable = true;
+    url = "https://github.com/kattudden/nixos-wsl-image.git";
+    path = "/home/${username}/Code/NixOS";
+  };
 }
