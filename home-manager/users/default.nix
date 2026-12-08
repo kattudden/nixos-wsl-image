@@ -1,4 +1,4 @@
-{settings, ...}: {
+{config, settings, ...}: {
   imports = [
     ./files
     ./programs
@@ -10,6 +10,16 @@
     username = settings.user.name;
     homeDirectory = settings.user.homeDirectory;
     stateVersion = settings.homeStateVersion;
+  };
+
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    setSessionVariables = true;
+    extraConfig = {
+      CODE = "${config.home.homeDirectory}/Code";
+      WORK = "${config.home.homeDirectory}/Work";
+    };
   };
 
   programs.home-manager.enable = true;

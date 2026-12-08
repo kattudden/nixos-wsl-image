@@ -13,5 +13,6 @@
     ./tmux
     ./zathura
     ./zoxide
+    ./zsh
   ];
 }
