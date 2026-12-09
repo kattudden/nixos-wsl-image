@@ -1,4 +1,8 @@
-{config, settings, ...}: {
+{
+  config,
+  settings,
+  ...
+}: {
   imports = [
     ./files
     ./programs
@@ -10,6 +14,9 @@
     username = settings.user.name;
     homeDirectory = settings.user.homeDirectory;
     stateVersion = settings.homeStateVersion;
+    sessionVariables = {
+      EDITOR = "vim";
+    };
   };
 
   xdg.userDirs = {
