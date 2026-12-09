@@ -12,9 +12,9 @@
     shellAliases = {
       cls = "clear";
       k = "kubectl";
-      nix-update-boot = "sudo nixos-rebuild boot --flake ${config.home.homeDirectory}/Code/NixOS#$(hostname)";
-      nix-update-build = "sudo nixos-rebuild build --flake ${config.home.homeDirectory}/Code/NixOS#$(hostname)";
-      nix-update-switch = "sudo nixos-rebuild switch --flake ${config.home.homeDirectory}/Code/NixOS#$(hostname)";
+      nix-update-boot = "sudo nixos-rebuild boot --flake ${config.home.homeDirectory}/Code/NixOS#wsl";
+      nix-update-build = "sudo nixos-rebuild build --flake ${config.home.homeDirectory}/Code/NixOS#wsl";
+      nix-update-switch = "sudo nixos-rebuild switch --flake ${config.home.homeDirectory}/Code/NixOS#wsl";
       tf = "terraform";
       vi = "vim";
     };
